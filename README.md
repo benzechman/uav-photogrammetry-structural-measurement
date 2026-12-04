@@ -1,6 +1,6 @@
 # UAV Photogrammetry Structural Measurement
 
-A five-stage MATLAB pipeline (S1-S5) that turns a UAV photogrammetry point cloud of a steel truss into a measured member wireframe. S1 cleans the cloud, S2 removes ground and separates the structure from clutter, S3 splits the structure into planar surface patches, S4 merges patches into members and measures each member's axis, length, width and depth, and S5 scores the result against synthetic ground truth and exports a DXF wireframe of the member axes. It runs on base MATLAB R2025a with no toolboxes. Distance thresholds are multiples of the point spacing `s_grid`, so the pipeline has no absolute tuning constants.
+A five-stage MATLAB pipeline (S1-S5) that turns a UAV photogrammetry point cloud of a steel truss into a measured member wireframe. S1 cleans the cloud, S2 removes ground and separates the structure from clutter, S3 splits the structure into planar surface patches, S4 merges patches into members and measures each member's axis, length, width and depth, and S5 scores the result against synthetic ground truth and exports a DXF wireframe of the member axes. It runs on base MATLAB with no toolboxes (R2026b for the fall 2026 runs, R2025a for earlier versions). Distance thresholds are multiples of the point spacing `s_grid`, so the pipeline has no absolute tuning constants.
 
 <p align="center">
   <img src="docs/images/real_watertower.jpg" alt="Point cloud of a steel water tower from a drone survey" height="260">
