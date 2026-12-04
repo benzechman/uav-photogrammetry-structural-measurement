@@ -10,6 +10,8 @@ A five-stage MATLAB pipeline (S1-S5) that turns a UAV photogrammetry point cloud
 
 Developed for EGR 381 Independent Study, Wake Forest University Department of Engineering, Fall 2026, by Ben Zechman.
 
+**Full report (PDF, 22 pages):** [Automated Structural Measurement from UAV Photogrammetry](report/Zechman_2026_Automated_Structural_Measurement_from_UAV_Photogrammetry.pdf)
+
 ## How to run
 
 Point clouds and pipeline outputs are not included in this repository.
