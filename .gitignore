@@ -1,0 +1,9 @@
+# MATLAB
+*.asv
+*.mat
+*.mex*
+
+# Pipeline outputs and point clouds
+outputs/
+*.las
+*.xyz
