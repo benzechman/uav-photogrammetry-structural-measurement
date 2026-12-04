@@ -2,6 +2,12 @@
 
 A five-stage MATLAB pipeline (S1-S5) that turns a UAV photogrammetry point cloud of a steel truss into a measured member wireframe. S1 cleans the cloud, S2 removes ground and separates the structure from clutter, S3 splits the structure into planar surface patches, S4 merges patches into members and measures each member's axis, length, width and depth, and S5 scores the result against synthetic ground truth and exports a DXF wireframe of the member axes. It runs on base MATLAB R2025a with no toolboxes. Distance thresholds are multiples of the point spacing `s_grid`, so the pipeline has no absolute tuning constants.
 
+<p align="center">
+  <img src="docs/images/real_watertower.jpg" alt="Point cloud of a steel water tower from a drone survey" height="260">
+  <img src="docs/images/deliver_wireframe.jpg" alt="Measured member wireframe of a synthetic truss with member lengths" height="260">
+</p>
+<p align="center"><em>Left: a drone point cloud of a steel water tower. Right: the measured member wireframe S4 and S5 produce, with member lengths.</em></p>
+
 Developed for EGR 381 Independent Study, Wake Forest University Department of Engineering, Fall 2026, by Ben Zechman.
 
 ## How to run
@@ -38,3 +44,8 @@ Every script also writes a step log CSV and a QA figure.
 |---|---|
 | `S1_LoadClean.m` ... `S5_Verify.m` | The commented originals. Each header explains the settings, the `PIPELINE_*` variables and the reasoning behind each parameter. |
 | `code-only/` | The same five scripts with comments removed, as printed in the code appendix of the project report. |
+
+## Example output
+
+<p align="center"><img src="docs/images/field_west_members.jpg" alt="Members S4 measured on the West side of the water tower" width="520"></p>
+<p align="center"><em>The straight members S4 measured on the West side of the water tower, with the 12 longest labeled by length. Green members are confident; red are low confidence.</em></p>
