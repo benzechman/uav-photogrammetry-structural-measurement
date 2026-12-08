@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="506" viewBox="0 0 920 506" role="img" aria-label="Cost context. Entry-level UAV LiDAR costs about 7.6 times the likely camera kit. System cost in 2026 US dollars on a log scale, computer not included: this project low $1,859, likely $4,145, high $11,270; UAV LiDAR entry (DJI L2) $31,664, middle (ROCK R3) $44,164, survey grade (RIEGL) $167,164.">
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","DejaVu Sans Mono",monospace;white-space:pre;font-size:16px;fill:#c9d1d9}
+.name{font-size:40px;font-weight:800;letter-spacing:2px}.hd{font-size:22px;font-weight:700}.tag{font-size:19px}
+.num{font-size:44px;font-weight:800;fill:#cfb53b;letter-spacing:1px}
+.lab{font-size:13px;font-weight:700;letter-spacing:2.5px;fill:#cfb53b}.rl{stroke:#30363d;stroke-width:1}
+.k{fill:#d4b55a;font-weight:600}.v{fill:#79c0ff}.g{fill:#cfb53b}.mu{fill:#8b949e;font-size:14.5px}.b{font-weight:700}
+.sm{font-size:12.5px;fill:#8b949e}
+.px,.pxi{image-rendering:pixelated}.px{animation:grow 1.6s both}@keyframes grow{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+.l{animation:in .45s ease-out both}@keyframes in{from{opacity:0}to{opacity:1}}
+.scan{fill:#cfb53b;opacity:0;animation:scan 1.18s linear 0.35s 1 both}
+@keyframes scan{0%{transform:translateY(0);opacity:.85}99%{opacity:.85}100%{transform:translateY(506px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.l,.scan,.px{animation:none}.scan{opacity:0}}
+.bar{transform-box:fill-box;transform-origin:0 50%;animation:bar .9s cubic-bezier(.2,.8,.2,1) both}@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}@media (prefers-reduced-motion:reduce){.bar{animation:none}}</style>
+<g class="l" style="animation-delay:0.42s"><text class="lab" x="12" y="32.0">COST CONTEXT</text><line class="rl" x1="150.8" x2="908" y1="27.5" y2="27.5"/></g>
+<text class="l hd" style="animation-delay:0.51s" x="12.0" y="68.0">Entry-level UAV LiDAR costs about 7.6 times the likely</text>
+<text class="l hd" style="animation-delay:0.58s" x="12.0" y="98.0">camera kit</text>
+<g class="l" style="animation-delay:0.66s"><line class="rl" x1="262.0" x2="262.0" y1="134.0" y2="346.0"/><text class="sm" x="262.0" y="362.0" text-anchor="middle">$1,000</text><line class="rl" x1="394.0" x2="394.0" y1="134.0" y2="346.0" stroke-dasharray="2 5"/><text class="sm" x="394.0" y="362.0" text-anchor="middle">$10,000</text><line class="rl" x1="526.0" x2="526.0" y1="134.0" y2="346.0" stroke-dasharray="2 5"/><text class="sm" x="526.0" y="362.0" text-anchor="middle">$100,000</text><line class="rl" x1="658.0" x2="658.0" y1="134.0" y2="346.0" stroke-dasharray="2 5"/><text class="sm" x="658.0" y="362.0" text-anchor="middle">$1,000,000</text></g>
+<g class="l" style="animation-delay:0.70s"><text class="b" x="12" y="150.0" style="font-size:14.5px">This project, low</text><rect class="bar" style="animation-delay:0.85s" x="262" y="137.0" width="35.5" height="17" fill="#cfb53b"/><text class="g b" x="307.5" y="150.0" style="font-size:14.5px">$1,859</text></g>
+<g class="l" style="animation-delay:0.78s"><text class="b" x="12" y="184.0" style="font-size:14.5px">This project, likely</text><rect class="bar" style="animation-delay:0.93s" x="262" y="171.0" width="81.5" height="17" fill="#cfb53b"/><text class="g b" x="353.5" y="184.0" style="font-size:14.5px">$4,145</text><text class="sm" x="414.8" y="184.0">the kit priced in the report</text></g>
+<g class="l" style="animation-delay:0.86s"><text class="b" x="12" y="218.0" style="font-size:14.5px">This project, high</text><rect class="bar" style="animation-delay:1.01s" x="262" y="205.0" width="138.9" height="17" fill="#cfb53b"/><text class="g b" x="410.9" y="218.0" style="font-size:14.5px">$11,270</text></g>
+<g class="l" style="animation-delay:0.94s"><text class="" x="12" y="252.0" style="font-size:14.5px">LiDAR, entry (DJI L2)</text><rect class="bar" style="animation-delay:1.09s" x="262" y="239.0" width="198.1" height="17" fill="#8b949e"/><text class="b" x="470.1" y="252.0" style="font-size:14.5px">$31,664</text><text class="sm" x="540.1" y="252.0">7.6 times the likely kit</text></g>
+<g class="l" style="animation-delay:1.02s"><text class="" x="12" y="286.0" style="font-size:14.5px">LiDAR, middle (ROCK R3)</text><rect class="bar" style="animation-delay:1.17s" x="262" y="273.0" width="217.1" height="17" fill="#8b949e"/><text class="b" x="489.1" y="286.0" style="font-size:14.5px">$44,164</text><text class="sm" x="559.1" y="286.0">10.7 times</text></g>
+<g class="l" style="animation-delay:1.09s"><text class="" x="12" y="320.0" style="font-size:14.5px">LiDAR, survey (RIEGL)</text><rect class="bar" style="animation-delay:1.24s" x="262" y="307.0" width="293.5" height="17" fill="#8b949e"/><text class="b" x="565.5" y="320.0" style="font-size:14.5px">$167,164</text><text class="sm" x="644.2" y="320.0">40 times</text></g>
+<text class="l mu" style="animation-delay:1.26s" x="12.0" y="390.0">System cost, 2026 USD, log scale, computer not included (report Fig. 2 and Tables</text>
+<text class="l mu" style="animation-delay:1.31s" x="12.0" y="414.0">A.1 to A.3).</text>
+<text class="l " style="animation-delay:1.38s" x="12.0" y="444.0">Neither method removes the manual work of turning each cloud into dimensioned</text>
+<text class="l " style="animation-delay:1.44s" x="12.0" y="468.0">members, which is the cost this pipeline targets.</text>
+<rect class="scan" x="0" y="0" width="920" height="2" rx="1"/>
+</svg>
