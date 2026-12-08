@@ -2,7 +2,8 @@
 """Draw the graphics at the top of README.md.
 
 Writes docs/readme/<name>_light.svg and <name>_dark.svg for the hero, the cost
-chart, the four step openers, the two results openers and the link buttons.
+chart, the four step openers, the two results openers and the link buttons, and
+docs/readme/<figure>_dark.png, a dark-mode copy of each white report figure in DARK_FIGS.
 README.md itself is written by hand and only points at these files.
 
     python3 tools/readme_page.py          # rewrite docs/readme/
@@ -54,10 +55,13 @@ def png_uri(im):
 
 
 def make_pix(path, wpx, scale, th, mask="all", crop=None, colors=12, thr=0.35, dither=True,
-             sat=1.25, con=1.15, dark_mode="keep", gamma=1.0):
+             sat=1.25, con=1.15, dark_mode="keep", gamma=1.0, feather=0.0, drop_red=False):
     """Reduce an image to wpx pixels across with a small palette.
 
     mask says what counts as background: "alpha", "white", "black" or "all" (keep everything).
+    feather > 0 fades the outer part of the picture (that fraction of each side) to
+    transparent with an ordered dither, so the art has no hard rectangular edge.
+    drop_red treats pure red pixels (a viewer's axis marker) as background.
     The result is drawn at `scale` screen pixels per art pixel with image-rendering: pixelated.
     """
     im = Image.open(path).convert("RGBA")
@@ -71,6 +75,8 @@ def make_pix(path, wpx, scale, th, mask="all", crop=None, colors=12, thr=0.35, d
         fg = np.linalg.norm(255 - rgb, axis=-1) > 30
     elif mask == "black":
         fg = rgb.max(-1) > 34
+        if drop_red:
+            fg &= ~((rgb[..., 0] > 140) & (rgb[..., 1] < 90) & (rgb[..., 2] < 90))
     else:
         fg = np.ones(rgb.shape[:2], bool)
     if mask != "all":
@@ -98,6 +104,15 @@ def make_pix(path, wpx, scale, th, mask="all", crop=None, colors=12, thr=0.35, d
                      dither=Image.FLOYDSTEINBERG if dither else Image.NONE).convert("RGBA")
     arr = np.asarray(q).copy()
     m = cov >= thr
+    if feather > 0:
+        yy, xx = np.mgrid[0:hpx, 0:wpx]
+        u = np.minimum((xx + 0.5) / wpx, 1 - (xx + 0.5) / wpx) / feather
+        v = np.minimum((yy + 0.5) / hpx, 1 - (yy + 0.5) / hpx) / feather
+        f = np.clip(u, 0, 1) * np.clip(v, 0, 1)                   # product, so the corners round off
+        f = f * f * (3 - 2 * f)                                   # smooth fall-off, 0 at the edge
+        bayer = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16 + 1 / 32
+        jit = np.random.default_rng(3).random((hpx, wpx))            # a little noise so the fade has no grid
+        m &= f > 0.65 * bayer[yy % 4, xx % 4] + 0.35 * jit
     arr[..., 3] = m * 255
     A = Art()
     A.img, A.scale, A.mask, A.rows_n = Image.fromarray(arr), scale, m, hpx
@@ -386,7 +401,7 @@ def content(t, th):
     # ---- 02 reconstruct
     s = new("04_reconstruct", "Step 02, Reconstruct: turn photos into points. Photogrammetry rebuilds 3D points by matching features across overlapping photos. "
             "Existing Pix4D scans from spring 2026: steel water tower 2,215,384 points, downtown bridge face 882,142 points, Salem Creek Trail archway 128,986 points, downtown stairway 208,168 points. "
-            "Pixel art of the downtown bridge face scan.")
+            "Pixel art of the downtown bridge face scan and of a highway overpass point cloud.")
     s.step("02", "RECONSTRUCT")
     bridge = make_pix(os.path.join(IMG, "real_bridgeface.jpg"), 124, 3, th, mask="black", colors=14, thr=0.45, sat=1.35, con=1.1,
                       dark_mode="keep" if th == "dark" else "darken_on_light")
@@ -394,6 +409,16 @@ def content(t, th):
     flow(s, bridge, "L", [
         ("hd", "Turn photos into points"),
         ("p", "Photogrammetry rebuilds 3D points by matching features across overlapping photos."),
+    ], clear=False)
+    # The highway overpass sits on the right, under the opening lines and beside the scan list.
+    hw = make_pix(os.path.join(SRC, "highway_overpass_scan.webp"), 150, 3, th, mask="black", colors=16, thr=0.4, sat=1.2, con=1.25,
+                  dark_mode="tone", gamma=0.9, feather=0.17, drop_red=True)
+    hx, hy = W - X0 - hw.w, s.y - 8
+    place_pix(s, hw, hx, hy, grow=2.0)
+    s.add(hy + hw.h + 14, f'<text class="l sm" @D@ x="{hx + hw.w / 2:.1f}" y="{hy + hw.h + 14:.1f}" text-anchor="middle">Highway overpass point cloud</text>')
+    hw.bottom += 22
+    s.y = max(s.y, bridge.bottom + 30)
+    flow(s, hw, "R", [
         ("mu", "Existing Pix4D scans, spring 2026:"),
         ("kv", ("Steel water tower", "2,215,384 points")),
         ("kv", ("Downtown bridge face", "882,142 points")),
@@ -571,6 +596,31 @@ def cta_svg(key, label, t, primary, idx):
             f'<g class="go">{arrow}</g></g>\n</svg>\n')
 
 
+# ------------------------------------------------------------------ dark report figures
+# Report figures in docs/images/ with a white background, given a dark version for the
+# README's dark mode. fig07 is left out: its caption names the black joint points, which this
+# mapping would turn light.
+DARK_FIGS = ["fig01_pipeline", "fig03_synthetic_levels", "fig08_s4_v3", "fig09_results",
+             "fig10_west_panel", "fig11_repeatability", "figA_scans_vs_requirements"]
+
+
+def dark_figure(path):
+    """White paper becomes the dark page colour. Black and grey (text, axes, grey clouds) flip in
+    lightness only; coloured data keeps its hue, and dark data colours are lifted a little."""
+    bg = np.array([0x0d, 0x11, 0x17]) / 255
+    ink = np.array([0xc9, 0xd1, 0xd9]) / 255
+    c = np.asarray(Image.open(path).convert("RGB")).astype(float) / 255
+    w = np.clip(((c.max(-1) - c.min(-1)) - 0.10) / 0.20, 0, 1)[..., None]   # 0 = neutral, 1 = data colour
+    neutral = bg + (ink - bg) * (1 - c.mean(-1, keepdims=True)) ** 0.75
+    lum = (c * [0.2126, 0.7152, 0.0722]).sum(-1, keepdims=True)
+    lift = np.clip((0.55 - lum) / 0.55, 0, 1) * 0.35
+    o = w * (c + (1 - c) * lift) + (1 - w) * neutral
+    im = Image.fromarray((o.clip(0, 1) * 255 + 0.5).astype(np.uint8)).quantize(colors=256, method=Image.MEDIANCUT, dither=Image.NONE)
+    b = io.BytesIO()
+    im.save(b, "PNG", optimize=True)
+    return b.getvalue()
+
+
 def build():
     files = {}
     for i, (key, label, primary) in enumerate(CTAS):
@@ -580,18 +630,20 @@ def build():
         random.seed(7)
         for k, sec in enumerate(content(t, th)):
             files[f"{sec.name}_{th}.svg"] = render(sec, t, 0.0 if k == 0 else 0.35)
+    for n in DARK_FIGS:
+        files[f"{n}_dark.png"] = dark_figure(os.path.join(IMG, n + ".png"))
     return files
 
 
 if __name__ == "__main__":
     files = build()
     if "--check" in sys.argv:
-        stale = [n for n, body in files.items()
-                 if not os.path.exists(os.path.join(OUT, n)) or open(os.path.join(OUT, n), encoding="utf-8").read() != body]
+        old = lambda n: open(os.path.join(OUT, n), "rb").read().decode("utf-8") if n.endswith(".svg") else open(os.path.join(OUT, n), "rb").read()
+        stale = [n for n, body in files.items() if not os.path.exists(os.path.join(OUT, n)) or old(n) != body]
         print("docs/readme/ is up to date" if not stale else "out of date: " + ", ".join(stale))
         sys.exit(1 if stale else 0)
     os.makedirs(OUT, exist_ok=True)
     for n, body in files.items():
-        with open(os.path.join(OUT, n), "w", encoding="utf-8") as f:
-            f.write(body)
+        with open(os.path.join(OUT, n), "wb") as f:
+            f.write(body.encode("utf-8") if isinstance(body, str) else body)
         print(f"{n:28s} {len(body) / 1024:6.1f} KB")

@@ -40,7 +40,7 @@ The field capture protocol in Appendix B of the report flies passes 4.5 m from t
 
 <a name="reconstruct"></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/04_reconstruct_dark.svg"><img alt="Step 02, Reconstruct: turn photos into points. Photogrammetry rebuilds 3D points by matching features across overlapping photos. Existing Pix4D scans from spring 2026: steel water tower 2,215,384 points, downtown bridge face 882,142 points, Salem Creek Trail archway 128,986 points, downtown stairway 208,168 points. Pixel art of the downtown bridge face scan." src="docs/readme/04_reconstruct_light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/04_reconstruct_dark.svg"><img alt="Step 02, Reconstruct: turn photos into points. Photogrammetry rebuilds 3D points by matching features across overlapping photos. Existing Pix4D scans from spring 2026: steel water tower 2,215,384 points, downtown bridge face 882,142 points, Salem Creek Trail archway 128,986 points, downtown stairway 208,168 points. Pixel art of the downtown bridge face scan and of a highway overpass point cloud." src="docs/readme/04_reconstruct_light.svg" width="100%"></picture>
 
 Pix4D turns the photos into a point cloud, a set of 3D points sampled from the structure's surfaces. The real-world example is the steel lattice water tower on the roof of Plant 64 in Winston-Salem, captured in spring 2026 along with a downtown bridge face, the Salem Creek Trail archway, and a downtown stairway. The tower's West side is its cleanest, with noise of 5.2 mm and about 4,070 points/m², well inside the requirements.
 
@@ -52,9 +52,12 @@ Pix4D turns the photos into a point cloud, a set of 3D points sampled from the s
 
 <p align="center">
   <img src="docs/images/fig04_scans.jpg" alt="The four existing Pix4D scans: water tower, downtown bridge face, Salem Creek Trail archway and downtown stairway" width="42.5%">
-  <img src="docs/images/figA_scans_vs_requirements.png" alt="Chart of noise against point spacing for the real scans and the V3 synthetic cloud, with the capture requirement region shaded" width="55.5%">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/figA_scans_vs_requirements_dark.png"><img src="docs/images/figA_scans_vs_requirements.png" alt="Chart of noise against point spacing for the real scans and the V3 synthetic cloud, with the capture requirement region shaded" width="55.5%"></picture>
 </p>
 <p align="center"><em>Left: all four existing scans (report Fig. 4). Right: noise against point spacing for the real scans and V3 MODERATE, with the capture requirement shaded (report Appendix A).</em></p>
+
+<p align="center"><img src="docs/images/real_highway_overpass.jpg" alt="Highway overpass point cloud" width="720"></p>
+<p align="center"><em>Highway overpass point cloud.</em></p>
 
 <a name="measure"></a>
 
@@ -62,7 +65,7 @@ Pix4D turns the photos into a point cloud, a set of 3D points sampled from the s
 
 S1 cleans the cloud, S2 removes ground and separates the structure from clutter, S3 splits the structure into planar surface patches, S4 merges patches into members and measures each member's axis, length, width and depth, and S5 scores the result against synthetic ground truth and exports a DXF wireframe of the member axes. The table under [What each script does](#what-each-script-does) lists every output file.
 
-<p align="center"><img src="docs/images/fig01_pipeline.png" alt="Flow diagram: exported cloud, then S1 load and clean, S2 segment, S3 surface patches, S4 member model, S5 verify, then member table and DXF wireframe" width="100%"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/fig01_pipeline_dark.png"><img src="docs/images/fig01_pipeline.png" alt="Flow diagram: exported cloud, then S1 load and clean, S2 segment, S3 surface patches, S4 member model, S5 verify, then member table and DXF wireframe" width="100%"></picture></p>
 <p align="center"><em>The five-script pipeline (report Fig. 1). Each script reads the files of the one before; the dashed box is the synthetic truth that S5 scores the members against.</em></p>
 
 Four ideas in the scripts, as the report states them (Section 1.2):
@@ -74,7 +77,7 @@ Four ideas in the scripts, as the report states them (Section 1.2):
 
 <p align="center">
   <img src="docs/images/fig07_direction_split.png" alt="Front view of the clean test truss with each member's points in a different color and the joint points in black" width="61.5%">
-  <img src="docs/images/fig08_s4_v3.png" alt="Four panels for S4 on the V3 cloud: points and fitted axes, wireframe with nodes, measured width and depth, and the merge log" width="36.5%">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/fig08_s4_v3_dark.png"><img src="docs/images/fig08_s4_v3.png" alt="Four panels for S4 on the V3 cloud: points and fitted axes, wireframe with nodes, measured width and depth, and the merge log" width="36.5%"></picture>
 </p>
 <p align="center"><em>Left: the S3 direction split on V1 CLEAN. Each color is a piece grown along one direction, and the black points at joints and crossings are held back so they cannot bridge two members (report Fig. 7). Right: S4 on V3 MODERATE, with fitted axes, the wireframe with nodes, measured width and depth against true size, and the merge log (report Fig. 8).</em></p>
 
@@ -105,10 +108,10 @@ The median length error on V1 to V4 is inside the 2% tolerance. The step down fr
 
 The tolerances are 2% in length, 10 mm in width and depth, and 2° in orientation, with a member counted as found at an IoU of 0.5 or more. No published standard sets these limits; the report sets each one from the closest published evidence (Section 6.1). The scripts themselves report raw errors and apply no thresholds.
 
-<p align="center"><img src="docs/images/fig03_synthetic_levels.png" alt="The synthetic truss at five levels, from a clean cloud to one buried in stray points, vegetation and ghost blobs" width="100%"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/fig03_synthetic_levels_dark.png"><img src="docs/images/fig03_synthetic_levels.png" alt="The synthetic truss at five levels, from a clean cloud to one buried in stray points, vegetation and ghost blobs" width="100%"></picture></p>
 <p align="center"><em>The synthetic truss at each level with its added noise, missing surface and point count (report Fig. 3).</em></p>
 
-<p align="center"><img src="docs/images/fig09_results.png" alt="Three charts across V1 to V5: members matched, median and worst length error against the 2% tolerance, and median and worst width and depth error against the 10 mm tolerance" width="460"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/fig09_results_dark.png"><img src="docs/images/fig09_results.png" alt="Three charts across V1 to V5: members matched, median and worst length error against the 2% tolerance, and median and worst width and depth error against the 10 mm tolerance" width="460"></picture></p>
 <p align="center"><em>Results on V1 to V5 with every setting at its default: members matched, length error, and width and depth error (report Fig. 9).</em></p>
 
 <a name="field"></a>
@@ -122,10 +125,10 @@ This was the first full run on a real scan: the West side of the Plant 64 tower 
 
 No member on the tower has been taped yet, so the report gives the field results as repeatability and consistency, not accuracy. When a separate cutout of the West panel was run again through the unchanged scripts, both struts repeated within tolerance, the upper strut at +0.27% in length and the lower at -0.80%, with sizes within 7.3 mm. Long members crossed by other steel broke into pieces, and those pieces did not repeat in size.
 
-<p align="center"><img src="docs/images/fig11_repeatability.png" alt="The West panel cutout with its top and bottom struts, and a chart of cutout minus full run for length, width and depth inside the tolerance band" width="100%"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/fig11_repeatability_dark.png"><img src="docs/images/fig11_repeatability.png" alt="The West panel cutout with its top and bottom struts, and a chart of cutout minus full run for length, width and depth inside the tolerance band" width="100%"></picture></p>
 <p align="center"><em>Strut repeatability on the West panel: the cutout with the top and bottom struts S4 measured, and cutout minus full run for length, width and depth, with the tolerance band shaded (report Fig. 11).</em></p>
 
-<p align="center"><img src="docs/images/fig10_west_panel.png" alt="Front view of the middle panel of the tower's West face with the measured struts, diagonals and legs drawn in gold over the gray cloud" width="440"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/fig10_west_panel_dark.png"><img src="docs/images/fig10_west_panel.png" alt="Front view of the middle panel of the tower's West face with the measured struts, diagonals and legs drawn in gold over the gray cloud" width="440"></picture></p>
 <p align="center"><em>The middle panel of the tower's West face, run on an edited cloud of the panel. Gold lines are the members the report names with their measured lengths; thin gray lines are the other members and pieces S4 returned (report Fig. 10).</em></p>
 
 The next step in the report is taping the struts and recapturing the West side under the Appendix B protocol.
