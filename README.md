@@ -42,10 +42,18 @@ Every script also writes a step log CSV and a QA figure.
 
 ## Repository layout
 
+The five scripts come in two versions with identical executable code.
+
+| Version | Where | What it is |
+|---|---|---|
+| Commented | `S1_LoadClean.m` ... `S5_Verify.m` in the repository root | The commented originals. Each header gives the purpose, inputs, outputs and changelog, and the comments explain the settings, the `PIPELINE_*` variables and the reasoning behind each parameter. Run these. |
+| Code only | [`code-only/`](code-only/) | The same five scripts with comments removed, for reading the code on its own. |
+
 | Path | Contents |
 |---|---|
-| `S1_LoadClean.m` ... `S5_Verify.m` | The commented originals. Each header explains the settings, the `PIPELINE_*` variables and the reasoning behind each parameter. |
-| `code-only/` | The same five scripts with comments removed, as printed in the code appendix of the project report. |
+| `tools/strip_comments.py` | Generates `code-only/` from the commented scripts. `python3 tools/strip_comments.py --check` confirms the two versions hold the same code. |
+| `report/` | The full project report (PDF). |
+| `docs/images/` | Images used on this page. |
 
 ## Example output
 
