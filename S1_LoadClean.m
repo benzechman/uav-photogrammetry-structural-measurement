@@ -1,5 +1,5 @@
 %% ========================================================================
-%  S1 / 4  -  LOAD AND CLEAN POINT CLOUD
+%  S1 / 5  -  LOAD AND CLEAN POINT CLOUD
 %  Script file : S1_LoadClean.m
 %  Version     : 5.2   (2026-09-25, S1 audit fixes; 5.1 connected-components fix; 5.0 rebuilt from Stage01_LoadClean v4.1)
 %  CHANGELOG 5.1 -> 5.2  (audit of 16 findings; each reproduced before fixing)

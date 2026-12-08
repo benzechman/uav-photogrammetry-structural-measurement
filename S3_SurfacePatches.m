@@ -1,5 +1,5 @@
 %% ========================================================================
-%  S3 / 4  -  SURFACE PATCHES: NORMALS, REGION GROWING, PATCH FEATURES
+%  S3 / 5  -  SURFACE PATCHES: NORMALS, REGION GROWING, PATCH FEATURES
 %  Script file : S3_SurfacePatches.m
 %  Version     : 1.1   (2026-09-26, audit fixes to 1.0; consumes S1_LoadClean v5.2 /
 %                        S2_Segment v5.2 outputs)

@@ -1,5 +1,5 @@
 %% ========================================================================
-%  S2 / 4  -  SEGMENT: GROUND / STRUCTURE / CLUTTER
+%  S2 / 5  -  SEGMENT: GROUND / STRUCTURE / CLUTTER
 %  Script file : S2_Segment.m
 %  Version     : 5.2   (2026-09-25, connected-components fix + re-tune; 5.1 review fixes;
 %                        5.0 merged candidate study A/B/C)
