@@ -3,10 +3,11 @@
 
 Writes docs/readme/<name>_light.svg and <name>_dark.svg for the hero, the cost
 chart, the four step openers, the two results openers and the link buttons, and
-docs/readme/<figure>_dark.png, a dark-mode copy of each white report figure in DARK_FIGS.
+docs/readme/<figure>_dark.png (or .jpg), a dark-mode copy of each white report figure in
+DARK_FIGS and DARK_PHOTOS.
 README.md itself is written by hand and only points at these files.
 
-    python3 tools/readme_page.py          # rewrite docs/readme/
+    python3 tools/readme_page.py          # rewrite what changed in docs/readme/
     python3 tools/readme_page.py --check  # exit 1 if docs/readme/ is out of date
 
 Needs Python 3 with numpy and Pillow. Every number and sentence drawn here is
@@ -598,26 +599,45 @@ def cta_svg(key, label, t, primary, idx):
 
 # ------------------------------------------------------------------ dark report figures
 # Report figures in docs/images/ with a white background, given a dark version for the
-# README's dark mode. fig07 is left out: its caption names the black joint points, which this
-# mapping would turn light.
-DARK_FIGS = ["fig01_pipeline", "fig03_synthetic_levels", "fig08_s4_v3", "fig09_results",
-             "fig10_west_panel", "fig11_repeatability", "figA_scans_vs_requirements"]
+# README's dark mode. In fig07 the black joint points turn light gray; the README caption says so.
+DARK_FIGS = ["fig01_pipeline.png", "fig03_synthetic_levels.png", "fig07_direction_split.png", "fig08_s4_v3.png",
+             "fig09_results.png", "fig10_west_panel.png", "fig11_repeatability.png", "figA_scans_vs_requirements.png",
+             "figA_forsyth_structures.jpg"]
+# Photographs of point clouds on white paper. Flipping their grays would darken light steel, so only
+# the paper goes dark and only the caption bands (rows y0 to y1, in pixels) flip like a chart.
+DARK_PHOTOS = {"fig04_scans.jpg": [(0, 36), (660, 705)]}
+
+BG_D = np.array([0x0d, 0x11, 0x17]) / 255
+INK_D = np.array([0xc9, 0xd1, 0xd9]) / 255
+
+
+def flip_chart(c):
+    """White paper becomes the dark page colour. Black and grey (text, axes, grey clouds) flip in
+    lightness only; coloured data keeps its hue, and dark data colours are lifted a little."""
+    w = np.clip(((c.max(-1) - c.min(-1)) - 0.10) / 0.20, 0, 1)[..., None]   # 0 = neutral, 1 = data colour
+    neutral = BG_D + (INK_D - BG_D) * (1 - c.mean(-1, keepdims=True)) ** 0.75
+    lum = (c * [0.2126, 0.7152, 0.0722]).sum(-1, keepdims=True)
+    lift = np.clip((0.55 - lum) / 0.55, 0, 1) * 0.35
+    return w * (c + (1 - c) * lift) + (1 - w) * neutral
 
 
 def dark_figure(path):
-    """White paper becomes the dark page colour. Black and grey (text, axes, grey clouds) flip in
-    lightness only; coloured data keeps its hue, and dark data colours are lifted a little."""
-    bg = np.array([0x0d, 0x11, 0x17]) / 255
-    ink = np.array([0xc9, 0xd1, 0xd9]) / 255
     c = np.asarray(Image.open(path).convert("RGB")).astype(float) / 255
-    w = np.clip(((c.max(-1) - c.min(-1)) - 0.10) / 0.20, 0, 1)[..., None]   # 0 = neutral, 1 = data colour
-    neutral = bg + (ink - bg) * (1 - c.mean(-1, keepdims=True)) ** 0.75
-    lum = (c * [0.2126, 0.7152, 0.0722]).sum(-1, keepdims=True)
-    lift = np.clip((0.55 - lum) / 0.55, 0, 1) * 0.35
-    o = w * (c + (1 - c) * lift) + (1 - w) * neutral
-    im = Image.fromarray((o.clip(0, 1) * 255 + 0.5).astype(np.uint8)).quantize(colors=256, method=Image.MEDIANCUT, dither=Image.NONE)
+    im = Image.fromarray((flip_chart(c).clip(0, 1) * 255 + 0.5).astype(np.uint8)).quantize(colors=256, method=Image.MEDIANCUT, dither=Image.NONE)
     b = io.BytesIO()
     im.save(b, "PNG", optimize=True)
+    return b.getvalue()
+
+
+def dark_photo(path, bands):
+    """Near-white paper fades to the dark page colour; the points keep their own colours."""
+    c = np.asarray(Image.open(path).convert("RGB")).astype(float) / 255
+    a = np.clip(((1 - c).max(-1, keepdims=True) - 0.04) / 0.22, 0, 1)        # 0 = paper, 1 = point
+    o = a * c + (1 - a) * BG_D
+    for y0, y1 in bands:
+        o[y0:y1] = flip_chart(c[y0:y1])
+    b = io.BytesIO()
+    Image.fromarray((o.clip(0, 1) * 255 + 0.5).astype(np.uint8)).save(b, "JPEG", quality=88, optimize=True)
     return b.getvalue()
 
 
@@ -631,19 +651,57 @@ def build():
         for k, sec in enumerate(content(t, th)):
             files[f"{sec.name}_{th}.svg"] = render(sec, t, 0.0 if k == 0 else 0.35)
     for n in DARK_FIGS:
-        files[f"{n}_dark.png"] = dark_figure(os.path.join(IMG, n + ".png"))
+        files[f"{os.path.splitext(n)[0]}_dark.png"] = dark_figure(os.path.join(IMG, n))
+    for n, bands in DARK_PHOTOS.items():
+        files[f"{os.path.splitext(n)[0]}_dark.jpg"] = dark_photo(os.path.join(IMG, n), bands)
     return files
+
+
+def pixels(data):
+    return np.asarray(Image.open(io.BytesIO(data)).convert("RGBA")).astype(int)
+
+
+def same_image(a, b):
+    """Two encoded images match if they have the same size and transparency and their colours differ
+    by rounding only. Pillow, zlib and libjpeg versions differ between machines in the last bit."""
+    if a == b:
+        return True
+    pa, pb = pixels(a), pixels(b)
+    if pa.shape != pb.shape or (pa[..., 3] != pb[..., 3]).any():
+        return False
+    d = np.abs(pa - pb)[..., :3]
+    return d.mean() < 1.0 and np.percentile(d.max(-1), 99) <= 3
+
+
+URI = re.compile(r"data:image/png;base64,([A-Za-z0-9+/=]+)")
+
+
+def same(old, new):
+    """--check comparison. SVG text must match exactly (line endings aside, since Git for Windows
+    checks out CRLF); embedded and standalone images must match by same_image."""
+    if isinstance(new, bytes):
+        return same_image(old, new)
+    old = old.decode("utf-8").replace("\r\n", "\n")
+    if old == new:
+        return True
+    ua, ub = URI.findall(old), URI.findall(new)
+    return (URI.sub("", old) == URI.sub("", new) and len(ua) == len(ub)
+            and all(same_image(base64.b64decode(x), base64.b64decode(y)) for x, y in zip(ua, ub)))
 
 
 if __name__ == "__main__":
     files = build()
+    stale = [n for n, body in files.items() if not os.path.exists(os.path.join(OUT, n))
+             or not same(open(os.path.join(OUT, n), "rb").read(), body)]
     if "--check" in sys.argv:
-        old = lambda n: open(os.path.join(OUT, n), "rb").read().decode("utf-8") if n.endswith(".svg") else open(os.path.join(OUT, n), "rb").read()
-        stale = [n for n, body in files.items() if not os.path.exists(os.path.join(OUT, n)) or old(n) != body]
         print("docs/readme/ is up to date" if not stale else "out of date: " + ", ".join(stale))
         sys.exit(1 if stale else 0)
+    # Only changed files are written, so a run on another machine does not churn the pixel art.
     os.makedirs(OUT, exist_ok=True)
-    for n, body in files.items():
+    for n in stale:
+        body = files[n]
         with open(os.path.join(OUT, n), "wb") as f:
             f.write(body.encode("utf-8") if isinstance(body, str) else body)
-        print(f"{n:28s} {len(body) / 1024:6.1f} KB")
+        print(f"{n:36s} {len(body) / 1024:6.1f} KB")
+    if not stale:
+        print("docs/readme/ is up to date")

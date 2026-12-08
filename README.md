@@ -21,7 +21,7 @@ The kit is a DJI Mini 4 Pro drone, a handheld Sony a7 III with a 50 mm lens, Pix
 
 Forsyth County has 462 structures in the National Bridge Inventory, 61 of them owned by a city or municipal agency and 44 rated poor. Each bridge inspection costs about $5,800 to $13,000 in 2023 dollars. The sources for these figures are in Section 2 of the report.
 
-<p align="center"><img src="docs/images/figA_forsyth_structures.jpg" alt="Two maps: National Bridge Inventory structures across Forsyth County, and the spring 2026 scan sites in downtown Winston-Salem" width="720"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/figA_forsyth_structures_dark.png"><img src="docs/images/figA_forsyth_structures.jpg" alt="Two maps: National Bridge Inventory structures across Forsyth County, and the spring 2026 scan sites in downtown Winston-Salem" width="720"></picture></p>
 <p align="center"><em>National Bridge Inventory structures in Forsyth County (a) and the spring 2026 scan sites in downtown Winston-Salem (b): the water tower, the downtown bridge face and the Salem Creek Trail archway. From Appendix A of the report.</em></p>
 
 <a name="fly"></a>
@@ -51,7 +51,7 @@ Pix4D turns the photos into a point cloud, a set of 3D points sampled from the s
 <p align="center"><em>Two of the spring 2026 Pix4D scans: the steel water tower (2,215,384 points) and the downtown bridge face (882,142 points).</em></p>
 
 <p align="center">
-  <img src="docs/images/fig04_scans.jpg" alt="The four existing Pix4D scans: water tower, downtown bridge face, Salem Creek Trail archway and downtown stairway" width="42.5%">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/fig04_scans_dark.jpg"><img src="docs/images/fig04_scans.jpg" alt="The four existing Pix4D scans: water tower, downtown bridge face, Salem Creek Trail archway and downtown stairway" width="42.5%"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/figA_scans_vs_requirements_dark.png"><img src="docs/images/figA_scans_vs_requirements.png" alt="Chart of noise against point spacing for the real scans and the V3 synthetic cloud, with the capture requirement region shaded" width="55.5%"></picture>
 </p>
 <p align="center"><em>Left: all four existing scans (report Fig. 4). Right: noise against point spacing for the real scans and V3 MODERATE, with the capture requirement shaded (report Appendix A).</em></p>
@@ -76,10 +76,10 @@ Four ideas in the scripts, as the report states them (Section 1.2):
 4. **Member modeling built for gaps.** S4 bridges short holes in the scan, extends braces through joints, and groups the parallel lines of a laced leg into one composite member, while anything the scan never saw stays flagged as missing.
 
 <p align="center">
-  <img src="docs/images/fig07_direction_split.png" alt="Front view of the clean test truss with each member's points in a different color and the joint points in black" width="61.5%">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/fig07_direction_split_dark.png"><img src="docs/images/fig07_direction_split.png" alt="Front view of the clean test truss with each member's points in a different color and the joint points in black (light gray in dark mode)" width="61.5%"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/fig08_s4_v3_dark.png"><img src="docs/images/fig08_s4_v3.png" alt="Four panels for S4 on the V3 cloud: points and fitted axes, wireframe with nodes, measured width and depth, and the merge log" width="36.5%"></picture>
 </p>
-<p align="center"><em>Left: the S3 direction split on V1 CLEAN. Each color is a piece grown along one direction, and the black points at joints and crossings are held back so they cannot bridge two members (report Fig. 7). Right: S4 on V3 MODERATE, with fitted axes, the wireframe with nodes, measured width and depth against true size, and the merge log (report Fig. 8).</em></p>
+<p align="center"><em>Left: the S3 direction split on V1 CLEAN. Each color is a piece grown along one direction, and the black points (light gray in dark mode) at joints and crossings are held back so they cannot bridge two members (report Fig. 7). Right: S4 on V3 MODERATE, with fitted axes, the wireframe with nodes, measured width and depth against true size, and the merge log (report Fig. 8).</em></p>
 
 <a name="deliver"></a>
 
@@ -182,6 +182,6 @@ The five scripts come in two versions with identical executable code.
 | `tools/strip_comments.py` | Generates `code-only/` from the commented scripts. `python3 tools/strip_comments.py --check` confirms the two versions hold the same code. |
 | `report/` | The full project report (PDF). |
 | `docs/images/` | Photographs and figures used on this page. Files named `fig...` are the figures of the report. |
-| `docs/readme/` | The drawn graphics on this page (SVG, in light and dark versions). |
+| `docs/readme/` | The drawn graphics on this page (SVG, in light and dark versions) and the dark-mode copies of the report figures (`*_dark.png`, plus `fig04_scans_dark.jpg`). |
 | `tools/readme_page.py` | Draws `docs/readme/` (needs Python 3 with numpy and Pillow). `python3 tools/readme_page.py --check` reports whether the graphics are up to date. |
 | `tools/readme_src/` | Source image for the pixel art that is not already in `docs/images/`. |
