@@ -67,7 +67,7 @@
 %    S1  S1_LoadClean        load, fixed origin, spacing, point-level cleaning   <-- THIS
 %    S2  S2_Segment          ground removal, object clustering, clutter rejection
 %    S3  S3_SurfacePatches   3.1 normals | 3.2 region growing | 3.3 patch features
-%    S4  S4_MemberModel      patches -> members (axis, endpoints, length, section, type)
+%    S4  S4_MemberModel      patches -> members (axis, endpoints, length, section)
 %    S5  S5_Verify           score S1-S4 against synthetic ground truth (V1-V5)
 %  ========================================================================
 %  INPUT   : one point cloud file (.xyz .txt .csv .xlsx .xls .las)
