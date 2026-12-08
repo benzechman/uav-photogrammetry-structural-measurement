@@ -87,6 +87,8 @@ def make_pix(path, wpx, scale, th, mask="all", crop=None, colors=12, thr=0.35, d
         small = 255 - small * 0.8
     elif th == "dark" and dark_mode == "lighten":
         small = small + (255 - small) * 0.45
+    elif dark_mode == "tone":
+        small = small * 0.62 if th == "light" else small + (255 - small) * 0.3
     elif th == "light" and dark_mode == "darken_on_light":
         small = small * 0.72
     img = Image.fromarray(small.astype(np.uint8))
@@ -324,7 +326,7 @@ def content(t, th):
     s = new("01_hero", "Clayton Lab Research: members, measured from the air. Ben Zechman, Undergraduate Researcher. Advisor: Dr. Tricia Clayton. "
             "Wake Forest Engineering, EGR 381, Fall 2026. Five base MATLAB scripts with no toolboxes; 9 of 9 members found on synthetic trusses V1 to V4; "
             "0.31% to 0.65% median length error on V1 to V4; 85 members built on the West side of a real water tower; entry-level UAV LiDAR costs 7.6 times the $4,145 camera kit.")
-    tower = make_pix(os.path.join(SRC, "tower_cut.png"), 92, 3, th, mask="alpha", colors=6, thr=0.30, sat=1.0, con=1.0, dark_mode="invert", gamma=0.45)
+    tower = make_pix(os.path.join(SRC, "tower_colour.png"), 92, 3, th, mask="alpha", colors=10, thr=0.22, sat=1.0, con=1.2, dark_mode="tone", gamma=0.9)
     place_pix(s, tower, W - X0 - tower.w - 6, 14, grow=2.0)
     s.y = 40
     s.label("WAKE FOREST ENGINEERING / EGR 381, FALL 2026", rule=False)
@@ -475,8 +477,8 @@ def content(t, th):
             "Points read 343,662; structure points inside a member 96.1%; upper strut 7.365 m; strut length on a repeat run +0.27% and -0.80%. "
             "No member on the tower has been taped yet, so these results show repeatability and consistency, not accuracy.")
     s.label("FIRST REAL SCAN")
-    legs = make_pix(os.path.join(SRC, "tower_cut.png"), 96, 3, th, mask="alpha", crop=(0, 470, 694, 1185), colors=6, thr=0.30, sat=1.0, con=1.0,
-                    dark_mode="invert", gamma=0.45)
+    legs = make_pix(os.path.join(SRC, "tower_colour.png"), 96, 3, th, mask="alpha", crop=(0, 650, 755, 1620), colors=10, thr=0.22, sat=1.0, con=1.2,
+                    dark_mode="tone", gamma=0.9)
     place_pix(s, legs, X0, s.y - 20, grow=1.8)
     flow(s, legs, "L", [
         ("hd", "West side of a rooftop steel water tower"),
